@@ -1,0 +1,31 @@
+import random
+import string
+
+def generate_password(length):
+    characters = string.ascii_letters + string.digits + string.punctuation
+    password = ''.join(random.choice(characters) for i in range(length))
+    return password
+
+print("=== Надежный генератор паролей ===")
+
+while True:
+    try:
+        user_length = int(input("Введи длину пароля (от 8 до 30 символов) или '0' для выхода: "))
+        
+        if user_length == 0:
+            print("Программа завершена. Берегите свои аккаунты!")
+            break
+            
+        if user_length < 8:
+            print("Ошибка: слишком короткий пароль. Минимум 8 символов.")
+            continue
+            
+        if user_length > 30:
+            print("Ошибка: слишком длинный пароль. Максимум 30 символов.")
+            continue
+            
+        new_password = generate_password(user_length)
+        print(f"Ваш новый пароль: {new_password}\n")
+        
+    except ValueError:
+        print("Ошибка: нужно ввести цифру, а не буквы!\n")
